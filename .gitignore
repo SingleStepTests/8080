@@ -1,0 +1,6 @@
+/docs/*.html
+/references/*.pdf
+/v1/full/*.zip
+/v1/minimal/*.zip
+/v1/**/8080_*.zip
+

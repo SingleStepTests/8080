@@ -1,0 +1,1847 @@
+{
+  "$schema": "../../../schemas/v1/metadata.schema.json",
+  "test_schema": "../../../schemas/v1/8080.schema.json",
+  "version": "1.0",
+  "syntax_version": 5,
+  "cpu": "8080",
+  "cpu_detail": "Intel 8080, all 256 opcodes including 12 undocumented aliases",
+  "generator": "i8080 C++ reference model",
+  "source": "software",
+  "hardware_verified": false,
+  "profile": "minimal",
+  "subset": "core",
+  "tests_per_opcode": {
+    "00": 3,
+    "01": 8,
+    "02": 256,
+    "03": 8,
+    "04": 256,
+    "05": 256,
+    "06": 256,
+    "07": 256,
+    "08": 3,
+    "09": 8,
+    "0A": 256,
+    "0B": 8,
+    "0C": 256,
+    "0D": 256,
+    "0E": 256,
+    "0F": 256,
+    "10": 3,
+    "11": 8,
+    "12": 256,
+    "13": 8,
+    "14": 256,
+    "15": 256,
+    "16": 256,
+    "17": 512,
+    "18": 3,
+    "19": 8,
+    "1A": 256,
+    "1B": 8,
+    "1C": 256,
+    "1D": 256,
+    "1E": 256,
+    "1F": 512,
+    "20": 3,
+    "21": 8,
+    "22": 8,
+    "23": 8,
+    "24": 256,
+    "25": 256,
+    "26": 256,
+    "27": 1024,
+    "28": 3,
+    "29": 8,
+    "2A": 8,
+    "2B": 8,
+    "2C": 256,
+    "2D": 256,
+    "2E": 256,
+    "2F": 256,
+    "30": 3,
+    "31": 8,
+    "32": 256,
+    "33": 8,
+    "34": 256,
+    "35": 256,
+    "36": 256,
+    "37": 3,
+    "38": 3,
+    "39": 8,
+    "3A": 256,
+    "3B": 8,
+    "3C": 256,
+    "3D": 256,
+    "3E": 256,
+    "3F": 3,
+    "40": 256,
+    "41": 256,
+    "42": 256,
+    "43": 256,
+    "44": 256,
+    "45": 256,
+    "46": 256,
+    "47": 256,
+    "48": 256,
+    "49": 256,
+    "4A": 256,
+    "4B": 256,
+    "4C": 256,
+    "4D": 256,
+    "4E": 256,
+    "4F": 256,
+    "50": 256,
+    "51": 256,
+    "52": 256,
+    "53": 256,
+    "54": 256,
+    "55": 256,
+    "56": 256,
+    "57": 256,
+    "58": 256,
+    "59": 256,
+    "5A": 256,
+    "5B": 256,
+    "5C": 256,
+    "5D": 256,
+    "5E": 256,
+    "5F": 256,
+    "60": 256,
+    "61": 256,
+    "62": 256,
+    "63": 256,
+    "64": 256,
+    "65": 256,
+    "66": 256,
+    "67": 256,
+    "68": 256,
+    "69": 256,
+    "6A": 256,
+    "6B": 256,
+    "6C": 256,
+    "6D": 256,
+    "6E": 256,
+    "6F": 256,
+    "70": 256,
+    "71": 256,
+    "72": 256,
+    "73": 256,
+    "74": 256,
+    "75": 256,
+    "76": 3,
+    "77": 256,
+    "78": 256,
+    "79": 256,
+    "7A": 256,
+    "7B": 256,
+    "7C": 256,
+    "7D": 256,
+    "7E": 256,
+    "7F": 256,
+    "80": 33,
+    "81": 33,
+    "82": 33,
+    "83": 33,
+    "84": 33,
+    "85": 33,
+    "86": 33,
+    "87": 256,
+    "88": 66,
+    "89": 66,
+    "8A": 66,
+    "8B": 66,
+    "8C": 66,
+    "8D": 66,
+    "8E": 66,
+    "8F": 512,
+    "90": 33,
+    "91": 33,
+    "92": 33,
+    "93": 33,
+    "94": 33,
+    "95": 33,
+    "96": 33,
+    "97": 256,
+    "98": 66,
+    "99": 66,
+    "9A": 66,
+    "9B": 66,
+    "9C": 66,
+    "9D": 66,
+    "9E": 66,
+    "9F": 512,
+    "A0": 33,
+    "A1": 33,
+    "A2": 33,
+    "A3": 33,
+    "A4": 33,
+    "A5": 33,
+    "A6": 33,
+    "A7": 256,
+    "A8": 33,
+    "A9": 33,
+    "AA": 33,
+    "AB": 33,
+    "AC": 33,
+    "AD": 33,
+    "AE": 33,
+    "AF": 256,
+    "B0": 33,
+    "B1": 33,
+    "B2": 33,
+    "B3": 33,
+    "B4": 33,
+    "B5": 33,
+    "B6": 33,
+    "B7": 256,
+    "B8": 33,
+    "B9": 33,
+    "BA": 33,
+    "BB": 33,
+    "BC": 33,
+    "BD": 33,
+    "BE": 33,
+    "BF": 256,
+    "C0": 8,
+    "C1": 8,
+    "C2": 8,
+    "C3": 8,
+    "C4": 8,
+    "C5": 8,
+    "C6": 33,
+    "C7": 8,
+    "C8": 8,
+    "C9": 8,
+    "CA": 8,
+    "CB": 8,
+    "CC": 8,
+    "CD": 8,
+    "CE": 66,
+    "CF": 8,
+    "D0": 8,
+    "D1": 8,
+    "D2": 8,
+    "D3": 256,
+    "D4": 8,
+    "D5": 8,
+    "D6": 33,
+    "D7": 8,
+    "D8": 8,
+    "D9": 8,
+    "DA": 8,
+    "DB": 256,
+    "DC": 8,
+    "DD": 8,
+    "DE": 66,
+    "DF": 8,
+    "E0": 8,
+    "E1": 8,
+    "E2": 8,
+    "E3": 8,
+    "E4": 8,
+    "E5": 8,
+    "E6": 33,
+    "E7": 8,
+    "E8": 8,
+    "E9": 8,
+    "EA": 8,
+    "EB": 8,
+    "EC": 8,
+    "ED": 8,
+    "EE": 33,
+    "EF": 8,
+    "F0": 8,
+    "F1": 256,
+    "F2": 8,
+    "F3": 3,
+    "F4": 8,
+    "F5": 32,
+    "F6": 33,
+    "F7": 8,
+    "F8": 8,
+    "F9": 8,
+    "FA": 8,
+    "FB": 3,
+    "FC": 8,
+    "FD": 8,
+    "FE": 33,
+    "FF": 8
+  },
+  "total_tests": 33207,
+  "final_state": {
+    "regs": "full",
+    "control": "full",
+    "ram": "full"
+  },
+  "cycle_fields": [
+    "machine_cycle",
+    "t_state",
+    "kind",
+    "address",
+    "data",
+    "pins",
+    "wz"
+  ],
+  "wz_model": "vm80a r16_wz after phase 2, initialized by JMP to initial PC",
+  "register_sample": "Next fetch T3, or first halt TW. PC is the next fetch address.",
+  "pin_masks": {
+    "SYNC": 1,
+    "DBIN": 2,
+    "WR_N": 4,
+    "WAIT": 8,
+    "INTE": 16,
+    "HLDA": 32
+  },
+  "pin_sample": "Raw output levels at the end of phase 2 of each T-state",
+  "opcodes": {
+    "00": {
+      "status": "defined",
+      "mnemonic": "NOP",
+      "bytes": 1,
+      "sha256": "142e0c0d59d45084c95e49c2b798743f0818fd0daf2703014fa5097ab06bad67"
+    },
+    "01": {
+      "status": "defined",
+      "mnemonic": "LXI B,d16",
+      "bytes": 3,
+      "sha256": "a5831ac803d41e0ee89272b54f90bd7381a01f1723ad4e2eee9933f6bd40d96d"
+    },
+    "02": {
+      "status": "defined",
+      "mnemonic": "STAX B",
+      "bytes": 1,
+      "sha256": "306d293f2583d497767ecefcbf04d075bdf0ba75df0af90298e4c0e1f7f66d47"
+    },
+    "03": {
+      "status": "defined",
+      "mnemonic": "INX B",
+      "bytes": 1,
+      "sha256": "d203843e9b4653cf0548e4cf400e72da656c05e167b340e07ae8ffe0961a8134"
+    },
+    "04": {
+      "status": "defined",
+      "mnemonic": "INR B",
+      "bytes": 1,
+      "sha256": "707d698745d3fe81e3c584a539a1acc9aa6ca675eb1f7f734d22ac5167025e87"
+    },
+    "05": {
+      "status": "defined",
+      "mnemonic": "DCR B",
+      "bytes": 1,
+      "sha256": "af58776c757685621e64a73f9d0992266ddc2424b86b216b0651928280295e3f"
+    },
+    "06": {
+      "status": "defined",
+      "mnemonic": "MVI B,d8",
+      "bytes": 2,
+      "sha256": "5c70a77ba26685b1de6b8ae979a2f9b0d5d479b6d67f181c21f6e76766fc8fa9"
+    },
+    "07": {
+      "status": "defined",
+      "mnemonic": "RLC",
+      "bytes": 1,
+      "sha256": "e9791e9d934ce80fb3f9f103590daef389d7dc901753a40ef0e8fc2504dbe582"
+    },
+    "08": {
+      "status": "undefined",
+      "alias_of": "00",
+      "mnemonic": "NOP",
+      "bytes": 1,
+      "sha256": "ebd327b27b48fe914383d6027a92e569f4459aed92533c5b7d7956f141c65073"
+    },
+    "09": {
+      "status": "defined",
+      "mnemonic": "DAD B",
+      "bytes": 1,
+      "sha256": "2d25d47751b7aca34496794f98128384b2184a1998e59fd2bfa1ba82a17d24c0"
+    },
+    "0A": {
+      "status": "defined",
+      "mnemonic": "LDAX B",
+      "bytes": 1,
+      "sha256": "ab04eaf83ff870e68e8541567c4b4aa660112f0eadb0e1cd027857b6911e69b4"
+    },
+    "0B": {
+      "status": "defined",
+      "mnemonic": "DCX B",
+      "bytes": 1,
+      "sha256": "19754c68f3de061cfcbd06610c8f31dbbfbf39ff67f2293c42c3c0f95cecc92d"
+    },
+    "0C": {
+      "status": "defined",
+      "mnemonic": "INR C",
+      "bytes": 1,
+      "sha256": "e1be3495e7dee204a47b3ffe46bf8d8f0c2988ad681c57987bb11fac4d82aca1"
+    },
+    "0D": {
+      "status": "defined",
+      "mnemonic": "DCR C",
+      "bytes": 1,
+      "sha256": "716c7dd77d35a0fb84332858e109ead81b1e65755ab019d8166f1174ba4e59dc"
+    },
+    "0E": {
+      "status": "defined",
+      "mnemonic": "MVI C,d8",
+      "bytes": 2,
+      "sha256": "92dc49874f25dbab2c5c91b008d1036bfbd527a838e6182da026161dec487288"
+    },
+    "0F": {
+      "status": "defined",
+      "mnemonic": "RRC",
+      "bytes": 1,
+      "sha256": "21a03efdc2040d64bd24f7a915488853d2f0fc41dc0c28cf188a12748e2c81f1"
+    },
+    "10": {
+      "status": "undefined",
+      "alias_of": "00",
+      "mnemonic": "NOP",
+      "bytes": 1,
+      "sha256": "b473382abb5199465969508f4f3fb5625cd0c8afb07071c592af3f8f89b85a81"
+    },
+    "11": {
+      "status": "defined",
+      "mnemonic": "LXI D,d16",
+      "bytes": 3,
+      "sha256": "51a8d4224270c0731927edf32c9ce4e6a25d8e601b038c9c4009faaf00fa73b9"
+    },
+    "12": {
+      "status": "defined",
+      "mnemonic": "STAX D",
+      "bytes": 1,
+      "sha256": "a12ec60f6a0ff0875a02b030e3a185d9630c74847e45fa19ce24df801e6df42f"
+    },
+    "13": {
+      "status": "defined",
+      "mnemonic": "INX D",
+      "bytes": 1,
+      "sha256": "2ed8de5da7a49b34df4451e7a238299ae1f8409f68c1111f0d5924e25d75f884"
+    },
+    "14": {
+      "status": "defined",
+      "mnemonic": "INR D",
+      "bytes": 1,
+      "sha256": "4aac6374a2bb2eb2bd52a396756cecf761be05526960c292f4cfc9bfc7c332d6"
+    },
+    "15": {
+      "status": "defined",
+      "mnemonic": "DCR D",
+      "bytes": 1,
+      "sha256": "bc5374f3adde785d3fd5fafa9b2011dd1015a672220cc910b2900754e1674601"
+    },
+    "16": {
+      "status": "defined",
+      "mnemonic": "MVI D,d8",
+      "bytes": 2,
+      "sha256": "71e1b6dfdd7b1a2a21c14752dfaf20ff10c01cb8c8456a6625a67352e4e97189"
+    },
+    "17": {
+      "status": "defined",
+      "mnemonic": "RAL",
+      "bytes": 1,
+      "sha256": "799fbc20e362d06e848bb11591eac0fee0538cab73122f1ef91a59e098380e07"
+    },
+    "18": {
+      "status": "undefined",
+      "alias_of": "00",
+      "mnemonic": "NOP",
+      "bytes": 1,
+      "sha256": "ba1b248e86bc1b2af79d4b9bcd2a10ca35628b750546a53978244794b1d59bd6"
+    },
+    "19": {
+      "status": "defined",
+      "mnemonic": "DAD D",
+      "bytes": 1,
+      "sha256": "5b02f0c0dbf4a123b06725f58c05be0b12949e3559a1c8ab28b084c4dc196f71"
+    },
+    "1A": {
+      "status": "defined",
+      "mnemonic": "LDAX D",
+      "bytes": 1,
+      "sha256": "2b71b91f894cdf9e07409fddbb4c5f135882fc06c73700e8bed064c84c12a27d"
+    },
+    "1B": {
+      "status": "defined",
+      "mnemonic": "DCX D",
+      "bytes": 1,
+      "sha256": "1877ea52475949542e20563290c568c13c6e0be86827454e60ff44ee608b447a"
+    },
+    "1C": {
+      "status": "defined",
+      "mnemonic": "INR E",
+      "bytes": 1,
+      "sha256": "4de020872bac9b8955b0dde47a82efe2db0966c6d1a544fb7bf928e8378c1810"
+    },
+    "1D": {
+      "status": "defined",
+      "mnemonic": "DCR E",
+      "bytes": 1,
+      "sha256": "6b02c1ca72a7e992ec95e5fa4d258c1f4796e9e4754d49474aff0eac200a0fee"
+    },
+    "1E": {
+      "status": "defined",
+      "mnemonic": "MVI E,d8",
+      "bytes": 2,
+      "sha256": "23509d5946d03db31f4cfd19bf7e55d9b2777837ea841463c9d6a19d62727ac0"
+    },
+    "1F": {
+      "status": "defined",
+      "mnemonic": "RAR",
+      "bytes": 1,
+      "sha256": "5f522f00c78ebe0a53b498236675f43ffe0ca7dec070770521ec292febb5971c"
+    },
+    "20": {
+      "status": "undefined",
+      "alias_of": "00",
+      "mnemonic": "NOP",
+      "bytes": 1,
+      "sha256": "fe4b63051bcd4698f4b4b02086d4bc79125012884888690443935573c8c6c2ae"
+    },
+    "21": {
+      "status": "defined",
+      "mnemonic": "LXI H,d16",
+      "bytes": 3,
+      "sha256": "9d98f1c81bab062d9f2fb83f4a59b0faabd6484173459429a81e500968d000bd"
+    },
+    "22": {
+      "status": "defined",
+      "mnemonic": "SHLD d16",
+      "bytes": 3,
+      "sha256": "9bfc08ce2a76e6d4b63eaf206c02bae70c731fbe2b845b7a47ce8528a078a8c9"
+    },
+    "23": {
+      "status": "defined",
+      "mnemonic": "INX H",
+      "bytes": 1,
+      "sha256": "75d0e1ef7e3ebef362093997a9090e1c5ffaaccc5d116f6e0afd6c8139a49681"
+    },
+    "24": {
+      "status": "defined",
+      "mnemonic": "INR H",
+      "bytes": 1,
+      "sha256": "b81ba268c782f8e900116f48290c9a0ce596794c14c8bb20ba15049cbc82cba9"
+    },
+    "25": {
+      "status": "defined",
+      "mnemonic": "DCR H",
+      "bytes": 1,
+      "sha256": "833a4297334fa1a2eddbc925c298445fd3e409ecfc917fbb038ae853d56ecb68"
+    },
+    "26": {
+      "status": "defined",
+      "mnemonic": "MVI H,d8",
+      "bytes": 2,
+      "sha256": "042c81763aeaa1515d02e7d6d124157aa5034fe25dabadd5c65aaf968567de84"
+    },
+    "27": {
+      "status": "defined",
+      "mnemonic": "DAA",
+      "bytes": 1,
+      "sha256": "aad8cebb201d9ce220368f4dd5f0183ccc0c9e16a120c4a221d96805d4281231"
+    },
+    "28": {
+      "status": "undefined",
+      "alias_of": "00",
+      "mnemonic": "NOP",
+      "bytes": 1,
+      "sha256": "ab2c07255be25343d9636b63a723f749754d73784e58c1f57458488210f0b4aa"
+    },
+    "29": {
+      "status": "defined",
+      "mnemonic": "DAD H",
+      "bytes": 1,
+      "sha256": "3d55933b662026631d5075d7349a0dfc84ac6b2c990f4e558674a9310d99a34d"
+    },
+    "2A": {
+      "status": "defined",
+      "mnemonic": "LHLD d16",
+      "bytes": 3,
+      "sha256": "df0927589ff7dcef0e520f5a9e3a01b6f34503468fc72fe82bccfff9a64d30e0"
+    },
+    "2B": {
+      "status": "defined",
+      "mnemonic": "DCX H",
+      "bytes": 1,
+      "sha256": "41bfac61af8d13bfe2695b493a8438fc66703d0f4d38d81f5b6311ef53f8a45f"
+    },
+    "2C": {
+      "status": "defined",
+      "mnemonic": "INR L",
+      "bytes": 1,
+      "sha256": "f7ec5d9bb610322f06dbc3acc7f751ce3910cc8f9318b365ae5f83c2af1d8c5a"
+    },
+    "2D": {
+      "status": "defined",
+      "mnemonic": "DCR L",
+      "bytes": 1,
+      "sha256": "00400ac6cad1f98ecd3a4cdc297df671b16dcc48b996f010b739b30b30640e68"
+    },
+    "2E": {
+      "status": "defined",
+      "mnemonic": "MVI L,d8",
+      "bytes": 2,
+      "sha256": "1f68cdd1d27211eb137aa7a24d1e4126d2645112ef7047f4256ce1652e520bbf"
+    },
+    "2F": {
+      "status": "defined",
+      "mnemonic": "CMA",
+      "bytes": 1,
+      "sha256": "b1ac6ac66c165b078a3bfb119b7a3279f715a4c7dccdff0134c0154609fc882d"
+    },
+    "30": {
+      "status": "undefined",
+      "alias_of": "00",
+      "mnemonic": "NOP",
+      "bytes": 1,
+      "sha256": "7dd8e880be9070c5541e5cf162c58edbd975eeeb1abb72658a93e4276698892a"
+    },
+    "31": {
+      "status": "defined",
+      "mnemonic": "LXI SP,d16",
+      "bytes": 3,
+      "sha256": "489e5aa81161d125a1f0afda59c022e615c8d1e38e1c060496a7da90af7bab86"
+    },
+    "32": {
+      "status": "defined",
+      "mnemonic": "STA d16",
+      "bytes": 3,
+      "sha256": "bac3db79aeb371a4072adcef0cb62b84f3a34df1ef1179100668b691b3c76517"
+    },
+    "33": {
+      "status": "defined",
+      "mnemonic": "INX SP",
+      "bytes": 1,
+      "sha256": "bb8d73d80491719b7caf5c1357a3c80c5b89c61ebdf5deba7978d28695154b55"
+    },
+    "34": {
+      "status": "defined",
+      "mnemonic": "INR M",
+      "bytes": 1,
+      "sha256": "3cd608117dc36fbb035948efa142246b8fed14ae89c2a5555d2b4f73a0a8113f"
+    },
+    "35": {
+      "status": "defined",
+      "mnemonic": "DCR M",
+      "bytes": 1,
+      "sha256": "674d688a42d44f292c9262f6d464ccedc6c4d202d15a2a5baa9c11867c5a8cdf"
+    },
+    "36": {
+      "status": "defined",
+      "mnemonic": "MVI M,d8",
+      "bytes": 2,
+      "sha256": "58570b63ab179c1d98eb4c5d830b27527cd944e97a0945ad444492d80bbb6a71"
+    },
+    "37": {
+      "status": "defined",
+      "mnemonic": "STC",
+      "bytes": 1,
+      "sha256": "34331c787702d621ad1457d3fb6f2771d8391ba87f0b79db4d32abc8142b577d"
+    },
+    "38": {
+      "status": "undefined",
+      "alias_of": "00",
+      "mnemonic": "NOP",
+      "bytes": 1,
+      "sha256": "e8148c9dac072d429c1e2279e5f83fa765bde8d36e3395446d1d47ab22df34f6"
+    },
+    "39": {
+      "status": "defined",
+      "mnemonic": "DAD SP",
+      "bytes": 1,
+      "sha256": "94298d9f9a4b1f9123f6760e43ebd11dd05961d5bc42a7ad5d6a1ff5e8f6bf46"
+    },
+    "3A": {
+      "status": "defined",
+      "mnemonic": "LDA d16",
+      "bytes": 3,
+      "sha256": "efe284e821fa12bd74d347976d38bd68aaa33206a4f9853bf1b1dee009191540"
+    },
+    "3B": {
+      "status": "defined",
+      "mnemonic": "DCX SP",
+      "bytes": 1,
+      "sha256": "e755ab19cf2003937b1d1d34c03ed3c995be3998735ac2c0962c6dd826a05576"
+    },
+    "3C": {
+      "status": "defined",
+      "mnemonic": "INR A",
+      "bytes": 1,
+      "sha256": "37a062928073316aa74970d45e152a631f272e4697b3fcf2cb64d68d5309033a"
+    },
+    "3D": {
+      "status": "defined",
+      "mnemonic": "DCR A",
+      "bytes": 1,
+      "sha256": "010935c283d49510d6d5d1f8d22ce9e37a847ba63c6a0548edb08fa6933dbcf1"
+    },
+    "3E": {
+      "status": "defined",
+      "mnemonic": "MVI A,d8",
+      "bytes": 2,
+      "sha256": "891acc182a105d53ab2eedf1262361d46f8581db84a73fc5779575061596b55f"
+    },
+    "3F": {
+      "status": "defined",
+      "mnemonic": "CMC",
+      "bytes": 1,
+      "sha256": "645495f01cd1c599fd0e9566901bc387d07d48509762cbfbe9f6a263db34106b"
+    },
+    "40": {
+      "status": "defined",
+      "mnemonic": "MOV B,B",
+      "bytes": 1,
+      "sha256": "e8e0f7bc9846d8cffab43526aff94cbabe696d6f8983c55379d62332fa83e3de"
+    },
+    "41": {
+      "status": "defined",
+      "mnemonic": "MOV B,C",
+      "bytes": 1,
+      "sha256": "52479972bf36291262f00080a64b5eb2e494f4efc9a1a835c3daa97ab36170fb"
+    },
+    "42": {
+      "status": "defined",
+      "mnemonic": "MOV B,D",
+      "bytes": 1,
+      "sha256": "05e6918a7979b9adde87f40cfa4ca9ef1e376d8e8c54afc7fa60c1dbc7dedf78"
+    },
+    "43": {
+      "status": "defined",
+      "mnemonic": "MOV B,E",
+      "bytes": 1,
+      "sha256": "242991600e5f260a012678ea43fcc2857fdf85b3533cafc239c01c9e7deea220"
+    },
+    "44": {
+      "status": "defined",
+      "mnemonic": "MOV B,H",
+      "bytes": 1,
+      "sha256": "a7704a382cd2c01cc89245b8303704eacbc1efad031a965b8c449adbd020b483"
+    },
+    "45": {
+      "status": "defined",
+      "mnemonic": "MOV B,L",
+      "bytes": 1,
+      "sha256": "fbf51974b2fd5daa8a4cee28baa1171140dbe852a91f061d93e373abcab4cbc5"
+    },
+    "46": {
+      "status": "defined",
+      "mnemonic": "MOV B,M",
+      "bytes": 1,
+      "sha256": "0a24e114905fa1ddac8f4edc214ecc25eed1345370c70e094e6a0f6e7732cc3c"
+    },
+    "47": {
+      "status": "defined",
+      "mnemonic": "MOV B,A",
+      "bytes": 1,
+      "sha256": "f0e4d2d9ec3d753da396a28698b2adcb523b6d825ed8c5ce815a799ed95375ce"
+    },
+    "48": {
+      "status": "defined",
+      "mnemonic": "MOV C,B",
+      "bytes": 1,
+      "sha256": "e73c3001ebcea3a80373fa342125c0118db4db14a8a156bf0a5143ed3c1c5613"
+    },
+    "49": {
+      "status": "defined",
+      "mnemonic": "MOV C,C",
+      "bytes": 1,
+      "sha256": "915a086024db60e23556e11cf5d9e2a5adbda2828e30c6c198a918eddc9ef93d"
+    },
+    "4A": {
+      "status": "defined",
+      "mnemonic": "MOV C,D",
+      "bytes": 1,
+      "sha256": "9ebc0e6464678df379eebed5e432570cd6384cb2f38f5783761e1c844ece536f"
+    },
+    "4B": {
+      "status": "defined",
+      "mnemonic": "MOV C,E",
+      "bytes": 1,
+      "sha256": "ae471792d4edc464e9dcf92da206ad3f0203df613e8fd5bd73baa52847b63c8e"
+    },
+    "4C": {
+      "status": "defined",
+      "mnemonic": "MOV C,H",
+      "bytes": 1,
+      "sha256": "0292c2cbaa76509991fef4e7a3fe9000612305e0e8f0e0c63f6e8925c98cf4f8"
+    },
+    "4D": {
+      "status": "defined",
+      "mnemonic": "MOV C,L",
+      "bytes": 1,
+      "sha256": "40498b44fbc0646b88609798c50de1281581708297d03d59f1813ca68f78b594"
+    },
+    "4E": {
+      "status": "defined",
+      "mnemonic": "MOV C,M",
+      "bytes": 1,
+      "sha256": "6268941c023d74efd051488bd851fa2296c6ec73b2a99b64f6f5525a04b89209"
+    },
+    "4F": {
+      "status": "defined",
+      "mnemonic": "MOV C,A",
+      "bytes": 1,
+      "sha256": "b4136dbe70bbb61935a12a3b0b29685cef2a531266ad0c69e2150745c83055fb"
+    },
+    "50": {
+      "status": "defined",
+      "mnemonic": "MOV D,B",
+      "bytes": 1,
+      "sha256": "0bb29768ef98f600fb30e7eaea429768bae5060d0b044f84a75608769a745b80"
+    },
+    "51": {
+      "status": "defined",
+      "mnemonic": "MOV D,C",
+      "bytes": 1,
+      "sha256": "689f895e491541e2c6222b4e1bd2eee5f0453da90f8027e48231fb315516cda9"
+    },
+    "52": {
+      "status": "defined",
+      "mnemonic": "MOV D,D",
+      "bytes": 1,
+      "sha256": "070d2acba9e9f98a0f35b7894b14f2a4f366fb53e7202da8f576bb89d623c9f2"
+    },
+    "53": {
+      "status": "defined",
+      "mnemonic": "MOV D,E",
+      "bytes": 1,
+      "sha256": "2f213622ef6bbc7649d25b764d63a4763237fc8dd81545bfaddd6bdd7cb3cac1"
+    },
+    "54": {
+      "status": "defined",
+      "mnemonic": "MOV D,H",
+      "bytes": 1,
+      "sha256": "498e4a7d89fe1f0001f95524e6c9fa63a00087378fec1eb1e9f5163364d0c3db"
+    },
+    "55": {
+      "status": "defined",
+      "mnemonic": "MOV D,L",
+      "bytes": 1,
+      "sha256": "881a20b87a8983f50bf16cb59d3601323b213fcacdbac3c75c5f011a67f89660"
+    },
+    "56": {
+      "status": "defined",
+      "mnemonic": "MOV D,M",
+      "bytes": 1,
+      "sha256": "f7d81d0d379c103fc460f19d4cd6d86686e546ffdef66955e60e46eef5a06ea5"
+    },
+    "57": {
+      "status": "defined",
+      "mnemonic": "MOV D,A",
+      "bytes": 1,
+      "sha256": "420bc0f9ae8222300a1837d8009a1b5a05fed5331fad6211b43a410c73611b2d"
+    },
+    "58": {
+      "status": "defined",
+      "mnemonic": "MOV E,B",
+      "bytes": 1,
+      "sha256": "cfa522046b28fbb7e4450ff1a32ccca80952c91619041cb90251363988cf24d3"
+    },
+    "59": {
+      "status": "defined",
+      "mnemonic": "MOV E,C",
+      "bytes": 1,
+      "sha256": "237f87a091793f5403f9edc55f077cb007d98d1f77d581bbef6bcd3c9192d074"
+    },
+    "5A": {
+      "status": "defined",
+      "mnemonic": "MOV E,D",
+      "bytes": 1,
+      "sha256": "461aeeb4b627e8d5fdd8eb66eb67beb6d9fbb81531d2356459dfa0b875b7c795"
+    },
+    "5B": {
+      "status": "defined",
+      "mnemonic": "MOV E,E",
+      "bytes": 1,
+      "sha256": "3ff44de38fc7bfa32a737942ef3ae9c8218fbb23160f62ce7056b1cc55488dfb"
+    },
+    "5C": {
+      "status": "defined",
+      "mnemonic": "MOV E,H",
+      "bytes": 1,
+      "sha256": "6160d83c4c7bb55575b2e9064d22a30e3e73d3a58347f95cbac82303d6cbd24c"
+    },
+    "5D": {
+      "status": "defined",
+      "mnemonic": "MOV E,L",
+      "bytes": 1,
+      "sha256": "baee587e3dc1cc3d68c074ad23d0754426589e7deeca9ee36d13031bf450abd2"
+    },
+    "5E": {
+      "status": "defined",
+      "mnemonic": "MOV E,M",
+      "bytes": 1,
+      "sha256": "7508b115bd392ae92249b50819881c4af28fc21447e9393c61cc991e84964cd8"
+    },
+    "5F": {
+      "status": "defined",
+      "mnemonic": "MOV E,A",
+      "bytes": 1,
+      "sha256": "6c4bd9224c5159412e68678d1d1425b16cd353f9fe7e5544a951991799477921"
+    },
+    "60": {
+      "status": "defined",
+      "mnemonic": "MOV H,B",
+      "bytes": 1,
+      "sha256": "2c3036abf5e5f63b387fa3fc696074b1f47d5f710a2a6bb7aacde439cda2ec63"
+    },
+    "61": {
+      "status": "defined",
+      "mnemonic": "MOV H,C",
+      "bytes": 1,
+      "sha256": "f305f7a22e96b63b2a4eca172e076fece8ebc7d838c611c982d7b1a24f2f806d"
+    },
+    "62": {
+      "status": "defined",
+      "mnemonic": "MOV H,D",
+      "bytes": 1,
+      "sha256": "780203a3a783d0f102d901e90a119b80c18edfe343f9c09e266518fd81924c67"
+    },
+    "63": {
+      "status": "defined",
+      "mnemonic": "MOV H,E",
+      "bytes": 1,
+      "sha256": "bf8dcc4cd041f1411297f0bb0cb9c6cee9d9f1a42ca77b6712b9c2430a2ec851"
+    },
+    "64": {
+      "status": "defined",
+      "mnemonic": "MOV H,H",
+      "bytes": 1,
+      "sha256": "837c8342ebba7e8c3509e85f646752cee30a240bc245a319ff6d71e325eb2f2a"
+    },
+    "65": {
+      "status": "defined",
+      "mnemonic": "MOV H,L",
+      "bytes": 1,
+      "sha256": "062dc26ea142dd1e336e98dfa0d360c624dfabbacb326e7a78cea24e03d010da"
+    },
+    "66": {
+      "status": "defined",
+      "mnemonic": "MOV H,M",
+      "bytes": 1,
+      "sha256": "1145dfd949001a253bf61287c5a646b2fc42e8dc101bf7a3b31fa46cc85bc9f6"
+    },
+    "67": {
+      "status": "defined",
+      "mnemonic": "MOV H,A",
+      "bytes": 1,
+      "sha256": "587b5978498c87ecc3a96cdde9d22df6d8c5575598ce0cb7190f221d457eaa9a"
+    },
+    "68": {
+      "status": "defined",
+      "mnemonic": "MOV L,B",
+      "bytes": 1,
+      "sha256": "6d9f61bca59953505008d63c879c9201d8ba2a1c44b1e893538ad98ac15ad160"
+    },
+    "69": {
+      "status": "defined",
+      "mnemonic": "MOV L,C",
+      "bytes": 1,
+      "sha256": "f5b900bd77a6d3527505d5091c66d0bdbf131c1d6dd45b8e1f4cc19c7c70d1f9"
+    },
+    "6A": {
+      "status": "defined",
+      "mnemonic": "MOV L,D",
+      "bytes": 1,
+      "sha256": "56af32b9539e7a2ffae8bb615f15c866c11f2b76f99fd0d28bc5458ae9ac64cf"
+    },
+    "6B": {
+      "status": "defined",
+      "mnemonic": "MOV L,E",
+      "bytes": 1,
+      "sha256": "29ef1f6f27bf29c7810cc6727027caef3f5416d7f9e225028fed432333e67af7"
+    },
+    "6C": {
+      "status": "defined",
+      "mnemonic": "MOV L,H",
+      "bytes": 1,
+      "sha256": "0bb349b8e24a6d3ec6eccd150e9d541692012eb3cbc4da17f2b91f20c8203eb8"
+    },
+    "6D": {
+      "status": "defined",
+      "mnemonic": "MOV L,L",
+      "bytes": 1,
+      "sha256": "b9e07ab57e49a9effe214d05e7b70f8acd449df60250a18c30d3e8b646fb4d61"
+    },
+    "6E": {
+      "status": "defined",
+      "mnemonic": "MOV L,M",
+      "bytes": 1,
+      "sha256": "a78c3b701db791e268ed9934a162119492794887dcb2cceaaf5208ffd977f203"
+    },
+    "6F": {
+      "status": "defined",
+      "mnemonic": "MOV L,A",
+      "bytes": 1,
+      "sha256": "6036700c75c540011e1c04f75fc3c69e47ad5f67db7358222feac574c2450e50"
+    },
+    "70": {
+      "status": "defined",
+      "mnemonic": "MOV M,B",
+      "bytes": 1,
+      "sha256": "99120f5accca99ea89a47d4684b250acf2f3787abf8d66b75d21097036339b3e"
+    },
+    "71": {
+      "status": "defined",
+      "mnemonic": "MOV M,C",
+      "bytes": 1,
+      "sha256": "fc20386ccfb09ab7f868f87a407d3ee589eace8becff5f67287ab41582c4d09d"
+    },
+    "72": {
+      "status": "defined",
+      "mnemonic": "MOV M,D",
+      "bytes": 1,
+      "sha256": "6f74228d73833f67dda6469d4c05d76f6f7fc518941598f67fb598ea49456d22"
+    },
+    "73": {
+      "status": "defined",
+      "mnemonic": "MOV M,E",
+      "bytes": 1,
+      "sha256": "38f85a690d75a2bf3a2df7c421624627541d62350fe463b271b3db1037da6379"
+    },
+    "74": {
+      "status": "defined",
+      "mnemonic": "MOV M,H",
+      "bytes": 1,
+      "sha256": "f4da230c94d90906a88469b57d5e05ad3494a3ab9a17962954b6cf347adbe2d2"
+    },
+    "75": {
+      "status": "defined",
+      "mnemonic": "MOV M,L",
+      "bytes": 1,
+      "sha256": "6d7f635b49c3d1cba0ef1add0a4c6ccbe51fd5d5e377d8a2b00ce76d7c6f450a"
+    },
+    "76": {
+      "status": "defined",
+      "mnemonic": "HLT",
+      "bytes": 1,
+      "sha256": "81138af6ed47d1555af3427be49f1250b5a65382fdf678f6c8e0d1d90c3d9321"
+    },
+    "77": {
+      "status": "defined",
+      "mnemonic": "MOV M,A",
+      "bytes": 1,
+      "sha256": "a68e0b20aa3f89da756bed8ec8c2434e4815f4bf5de2d3ac6ee045c7cbfc3153"
+    },
+    "78": {
+      "status": "defined",
+      "mnemonic": "MOV A,B",
+      "bytes": 1,
+      "sha256": "98aaca9ec3caf7f1957bffbb2e59aea514ba4eeebcc088093a60b9aeaa06a8ae"
+    },
+    "79": {
+      "status": "defined",
+      "mnemonic": "MOV A,C",
+      "bytes": 1,
+      "sha256": "c4db58b173e244922b2c9ce42980a92c9ab8d912f8dcabf1c2f1beace3ae0222"
+    },
+    "7A": {
+      "status": "defined",
+      "mnemonic": "MOV A,D",
+      "bytes": 1,
+      "sha256": "906858b2adcf3cd3a34d6fb655c30f2c438cbf63b8bac80fcb4a7563311c9f28"
+    },
+    "7B": {
+      "status": "defined",
+      "mnemonic": "MOV A,E",
+      "bytes": 1,
+      "sha256": "c4d94767ce4f2e7b5dfb2cd66ba0792234d5acff830762e03d7bb9ea01fd5736"
+    },
+    "7C": {
+      "status": "defined",
+      "mnemonic": "MOV A,H",
+      "bytes": 1,
+      "sha256": "616d53afbf802d850402a24937e66d1a143c5dc9c08b0c08cc0846f6143b6ba4"
+    },
+    "7D": {
+      "status": "defined",
+      "mnemonic": "MOV A,L",
+      "bytes": 1,
+      "sha256": "7221edc81a2dcaf5fa53b815d2afcac3e26c0de0aefccf029d15b04d995cfbd4"
+    },
+    "7E": {
+      "status": "defined",
+      "mnemonic": "MOV A,M",
+      "bytes": 1,
+      "sha256": "9d02bde55cdcab453832ba80d786e88944de19354eef8a4177d539e3e1d2cf58"
+    },
+    "7F": {
+      "status": "defined",
+      "mnemonic": "MOV A,A",
+      "bytes": 1,
+      "sha256": "d90402c953f4626ba3631a3519e0346c11c39af7dd61c8080a69099c84969df4"
+    },
+    "80": {
+      "status": "defined",
+      "mnemonic": "ADD B",
+      "bytes": 1,
+      "sha256": "51e361110ece451776c8b1c5db326bd0abebff0a6eca2278cc7da2a1f093c123"
+    },
+    "81": {
+      "status": "defined",
+      "mnemonic": "ADD C",
+      "bytes": 1,
+      "sha256": "8fe36b635249d562645e69e54424387702c8ae1c89a1ddd128dec9be71609196"
+    },
+    "82": {
+      "status": "defined",
+      "mnemonic": "ADD D",
+      "bytes": 1,
+      "sha256": "d4820f4e58dc568caa83ed62b7fe1bd5b94a10b567c76c2e3bd686c2ee48128f"
+    },
+    "83": {
+      "status": "defined",
+      "mnemonic": "ADD E",
+      "bytes": 1,
+      "sha256": "432e84b7c635f100a667133030c8f63621c05bb283bc79bcebde02caa8748bc6"
+    },
+    "84": {
+      "status": "defined",
+      "mnemonic": "ADD H",
+      "bytes": 1,
+      "sha256": "a79587068fca51271f8f1b0cfa884b7106aff06b7fac3eb985690416f8d479a3"
+    },
+    "85": {
+      "status": "defined",
+      "mnemonic": "ADD L",
+      "bytes": 1,
+      "sha256": "6fbbee58161726e81c9cd0c0af529c2d363714cc57b68512f58bb9404b156043"
+    },
+    "86": {
+      "status": "defined",
+      "mnemonic": "ADD M",
+      "bytes": 1,
+      "sha256": "4806a0a828d3d004fb0baa036be8e5a205ec0a9724b8df3017f1d52314e9317d"
+    },
+    "87": {
+      "status": "defined",
+      "mnemonic": "ADD A",
+      "bytes": 1,
+      "sha256": "31e8964349f007505def5602f31e58b44dad0bcc6ee670dd7e05bb2fa4af9e8a"
+    },
+    "88": {
+      "status": "defined",
+      "mnemonic": "ADC B",
+      "bytes": 1,
+      "sha256": "30c2c54f677fa4c2652043f90369ddfbbfea2a2882642a66417513077301fd40"
+    },
+    "89": {
+      "status": "defined",
+      "mnemonic": "ADC C",
+      "bytes": 1,
+      "sha256": "1a391f5cde56b6f8572637291c52d2be9ff90b549bdee6dd90f01da4daa788ea"
+    },
+    "8A": {
+      "status": "defined",
+      "mnemonic": "ADC D",
+      "bytes": 1,
+      "sha256": "c5dba12db1d46a37daa8cccbae6c1e15fbbd64185849ae7449b84022c936a40c"
+    },
+    "8B": {
+      "status": "defined",
+      "mnemonic": "ADC E",
+      "bytes": 1,
+      "sha256": "f7a5a248e75b60d404613dc0ee4101d3a20d9d893069efde8a2079b1dc33e3c1"
+    },
+    "8C": {
+      "status": "defined",
+      "mnemonic": "ADC H",
+      "bytes": 1,
+      "sha256": "71ed43b7296f651837108842527f0ba393276b5b904ebdb95e592452f3f98e32"
+    },
+    "8D": {
+      "status": "defined",
+      "mnemonic": "ADC L",
+      "bytes": 1,
+      "sha256": "1aa6a2d2686124e3b2b1422798adf0a4f04831b388b40ae305b280640f13e081"
+    },
+    "8E": {
+      "status": "defined",
+      "mnemonic": "ADC M",
+      "bytes": 1,
+      "sha256": "0caa11d857ece24cdb7a543434f176e126f52ff57305eb71ddd14a788d044e40"
+    },
+    "8F": {
+      "status": "defined",
+      "mnemonic": "ADC A",
+      "bytes": 1,
+      "sha256": "44983e3ef5a13d2780b236260ad4c5340add957bef640338e397054757266d96"
+    },
+    "90": {
+      "status": "defined",
+      "mnemonic": "SUB B",
+      "bytes": 1,
+      "sha256": "baccdd3e08f32fcbe7aa23fceb85959c0f9a7b95319593b75f58bfaab2767f16"
+    },
+    "91": {
+      "status": "defined",
+      "mnemonic": "SUB C",
+      "bytes": 1,
+      "sha256": "5a048a45553059cc931b0642ec0c738b673fd95394611e03b3b5f40a2fc96183"
+    },
+    "92": {
+      "status": "defined",
+      "mnemonic": "SUB D",
+      "bytes": 1,
+      "sha256": "e232243e4c1c61c571df8c0c81e2c9f9c80e0583f4e7d824b94758c4b31cdfa7"
+    },
+    "93": {
+      "status": "defined",
+      "mnemonic": "SUB E",
+      "bytes": 1,
+      "sha256": "ea706910c4907c8d4634be9f08a4018d29835783c885fa4de0ff5ac11731285f"
+    },
+    "94": {
+      "status": "defined",
+      "mnemonic": "SUB H",
+      "bytes": 1,
+      "sha256": "0f8a2a445ff917c5391a3d21f3d7e239a435cda11d1f15e7cc66c5f0c9d8b411"
+    },
+    "95": {
+      "status": "defined",
+      "mnemonic": "SUB L",
+      "bytes": 1,
+      "sha256": "2598ff31040eb63ca77577633866149c64b370a97e65135499ad5d324940130a"
+    },
+    "96": {
+      "status": "defined",
+      "mnemonic": "SUB M",
+      "bytes": 1,
+      "sha256": "33b6045f2666d0c62448125485daf5c6ca98bb266db87ce6a00e6cc446d3581a"
+    },
+    "97": {
+      "status": "defined",
+      "mnemonic": "SUB A",
+      "bytes": 1,
+      "sha256": "e72303d27d07f64cbee18a8a910eff3562f74b54b38d61030e63b9353898279b"
+    },
+    "98": {
+      "status": "defined",
+      "mnemonic": "SBB B",
+      "bytes": 1,
+      "sha256": "2d452fa98a067630cdb194a70f6b81466f09d8cceaa14a228aab2489f5a215c8"
+    },
+    "99": {
+      "status": "defined",
+      "mnemonic": "SBB C",
+      "bytes": 1,
+      "sha256": "669808ebf3aa4231c5cb66868906da9dfa9e8a63a25584bf031b88b65b67fdba"
+    },
+    "9A": {
+      "status": "defined",
+      "mnemonic": "SBB D",
+      "bytes": 1,
+      "sha256": "e4d724424b1c8d603e74c23a0e189187276e2d0f43a15b04170802d820277d72"
+    },
+    "9B": {
+      "status": "defined",
+      "mnemonic": "SBB E",
+      "bytes": 1,
+      "sha256": "7feb9510e8597d6b2cf1a2b4d35e46f77a6c0dfec536fa573fe7d166f686b9f5"
+    },
+    "9C": {
+      "status": "defined",
+      "mnemonic": "SBB H",
+      "bytes": 1,
+      "sha256": "dce1df2a9811e4b18c3adcbbcee7db31b55199a215830c1cb8c8a63125e35e8c"
+    },
+    "9D": {
+      "status": "defined",
+      "mnemonic": "SBB L",
+      "bytes": 1,
+      "sha256": "378f9c72fc40094f38515e851acc3d399e035cda3ac344ae6812ce89622aa958"
+    },
+    "9E": {
+      "status": "defined",
+      "mnemonic": "SBB M",
+      "bytes": 1,
+      "sha256": "2221f7477bea12b9137ebaec22d466dbca36b9b79b59a3fabfac308b8162647e"
+    },
+    "9F": {
+      "status": "defined",
+      "mnemonic": "SBB A",
+      "bytes": 1,
+      "sha256": "093cf7c4f542408da5d375c85e127c50f51454fa2b39a9482d9a46ed92a6792b"
+    },
+    "A0": {
+      "status": "defined",
+      "mnemonic": "ANA B",
+      "bytes": 1,
+      "sha256": "06836dc4f6873cd07b5e259b1ae3dd1ff291cd3f3189f55e4b0cbad44db922b2"
+    },
+    "A1": {
+      "status": "defined",
+      "mnemonic": "ANA C",
+      "bytes": 1,
+      "sha256": "eae6e7114ff373ea32d44cc435863f99f38a178114a05f1d322b772bc3871781"
+    },
+    "A2": {
+      "status": "defined",
+      "mnemonic": "ANA D",
+      "bytes": 1,
+      "sha256": "563f9f1a68f89e4e21e2010309a262fb9a05ef08ecff23ac77f3c9c3d950605b"
+    },
+    "A3": {
+      "status": "defined",
+      "mnemonic": "ANA E",
+      "bytes": 1,
+      "sha256": "47a473aed1dcb7404f09fbcc3409c47dcb5ff3aafe8f0a6d65e7a56f7f848b60"
+    },
+    "A4": {
+      "status": "defined",
+      "mnemonic": "ANA H",
+      "bytes": 1,
+      "sha256": "51ba92eaf0bfa4a087d6934ede68abae8d488e444ec0b0b14099ed6cc5c00d0b"
+    },
+    "A5": {
+      "status": "defined",
+      "mnemonic": "ANA L",
+      "bytes": 1,
+      "sha256": "0ebea20c74b0fe7edaaf4abac91a92882b15a2d7b40d5d4552f970bd0794cea0"
+    },
+    "A6": {
+      "status": "defined",
+      "mnemonic": "ANA M",
+      "bytes": 1,
+      "sha256": "c0cd115bb3a2bcdaf07f2f45fd4dfff6979d207700539267560e90140da328d7"
+    },
+    "A7": {
+      "status": "defined",
+      "mnemonic": "ANA A",
+      "bytes": 1,
+      "sha256": "8d0a815a4bb5c8f5a56a6ac005298a83a080f432905d53b133999a0793880613"
+    },
+    "A8": {
+      "status": "defined",
+      "mnemonic": "XRA B",
+      "bytes": 1,
+      "sha256": "4da1d1675275daf59f482d38d53ffbf545d2e8cc3e58d94481a7b1e312aec990"
+    },
+    "A9": {
+      "status": "defined",
+      "mnemonic": "XRA C",
+      "bytes": 1,
+      "sha256": "f88d851df7383f191c4f27c10362ed7841d0a88e5b6271b40753194526a486eb"
+    },
+    "AA": {
+      "status": "defined",
+      "mnemonic": "XRA D",
+      "bytes": 1,
+      "sha256": "e0718a591f288cae3fdbe75630f7ebf49a76d9cdf6e38c7ce284e08ded2aca87"
+    },
+    "AB": {
+      "status": "defined",
+      "mnemonic": "XRA E",
+      "bytes": 1,
+      "sha256": "44e02babd0ee038c0f79021900f397b17215878218ec1e36c4afef7760b72847"
+    },
+    "AC": {
+      "status": "defined",
+      "mnemonic": "XRA H",
+      "bytes": 1,
+      "sha256": "b3eca0dd1a94eb290ebb287c49ba7494b1d0567dc4175605ce7238fe2571ff02"
+    },
+    "AD": {
+      "status": "defined",
+      "mnemonic": "XRA L",
+      "bytes": 1,
+      "sha256": "c82ebbb0d92c2bae061758180a47d786fed4a160dc942a89bb2297c976dc92ad"
+    },
+    "AE": {
+      "status": "defined",
+      "mnemonic": "XRA M",
+      "bytes": 1,
+      "sha256": "9521575254466c7dcf6bdfbe9d0cf42bd5d1b9c5b80eeeee01c53ec862613ee3"
+    },
+    "AF": {
+      "status": "defined",
+      "mnemonic": "XRA A",
+      "bytes": 1,
+      "sha256": "1988558c98d25b026c4e7974ec81c4444240b5f52351400e06243c50bccdfeb8"
+    },
+    "B0": {
+      "status": "defined",
+      "mnemonic": "ORA B",
+      "bytes": 1,
+      "sha256": "ab521ce650ebf64de435f332487f1f13d5eabc44ceebeba0388731f991d3de92"
+    },
+    "B1": {
+      "status": "defined",
+      "mnemonic": "ORA C",
+      "bytes": 1,
+      "sha256": "cf0a7261a8c836830d5941f2db91b1992fadd6cfedd941c55e5b3df91f9e7dba"
+    },
+    "B2": {
+      "status": "defined",
+      "mnemonic": "ORA D",
+      "bytes": 1,
+      "sha256": "9f5a1c5118132d567afc27d5f1f5d2c38359b78c7b6cea6cb825d088dc117660"
+    },
+    "B3": {
+      "status": "defined",
+      "mnemonic": "ORA E",
+      "bytes": 1,
+      "sha256": "223796540f7a5857774e715e4c85b5c161427c4f703eea3c541ea1215c0fcc75"
+    },
+    "B4": {
+      "status": "defined",
+      "mnemonic": "ORA H",
+      "bytes": 1,
+      "sha256": "0c361f7043d6cd10e36f9d99eac881613151faab907f1dad32668594263c291d"
+    },
+    "B5": {
+      "status": "defined",
+      "mnemonic": "ORA L",
+      "bytes": 1,
+      "sha256": "dbda42fb50200aa0b4c096dd052eb281fd755194c4fe4a6b07801838c05cef29"
+    },
+    "B6": {
+      "status": "defined",
+      "mnemonic": "ORA M",
+      "bytes": 1,
+      "sha256": "a3274f7a57b29636612815bef1a5ec23a7bbd8f7f355fb1fd03a95ab72a57bec"
+    },
+    "B7": {
+      "status": "defined",
+      "mnemonic": "ORA A",
+      "bytes": 1,
+      "sha256": "033bd7e85bfc165e3a0457d4be7b1b9164761751bfb948cdfecd201767e33906"
+    },
+    "B8": {
+      "status": "defined",
+      "mnemonic": "CMP B",
+      "bytes": 1,
+      "sha256": "223840ca3a1f1d4597edcbff9429f937595b0b583e41c6f7a00726c25fc434d3"
+    },
+    "B9": {
+      "status": "defined",
+      "mnemonic": "CMP C",
+      "bytes": 1,
+      "sha256": "c23e4ec4d5ab9efee4670c615780362f94add00fd372d34bf67031ecc5ae381d"
+    },
+    "BA": {
+      "status": "defined",
+      "mnemonic": "CMP D",
+      "bytes": 1,
+      "sha256": "86658b8535c6544aad0de02182a792f556cd5cb4e0cecedaef4fce24fcacd207"
+    },
+    "BB": {
+      "status": "defined",
+      "mnemonic": "CMP E",
+      "bytes": 1,
+      "sha256": "cbd46ccd9125025ba07c814e704badad1153293052ef484e68eeadf372486b27"
+    },
+    "BC": {
+      "status": "defined",
+      "mnemonic": "CMP H",
+      "bytes": 1,
+      "sha256": "37595454d9480699a2e81a9ad96ef28ae2b17f5628524dd3c7f8109337b055aa"
+    },
+    "BD": {
+      "status": "defined",
+      "mnemonic": "CMP L",
+      "bytes": 1,
+      "sha256": "a553c0bacddf496239be201005c337e67abb18d1bcbd8c75763659d6b04504dc"
+    },
+    "BE": {
+      "status": "defined",
+      "mnemonic": "CMP M",
+      "bytes": 1,
+      "sha256": "a30202f9d3c2a8b6c515384d7b9a76311c543e148f96114dedff868cbe4961f1"
+    },
+    "BF": {
+      "status": "defined",
+      "mnemonic": "CMP A",
+      "bytes": 1,
+      "sha256": "952e2bba9dcf87fbdc62a02eedb87ae36a90d87f16586b75d00c05833fd88963"
+    },
+    "C0": {
+      "status": "defined",
+      "mnemonic": "RNZ",
+      "bytes": 1,
+      "sha256": "27f617df4cb9c48e4cfdec46624ea83f34201b36074006cb12ee4249e2879338"
+    },
+    "C1": {
+      "status": "defined",
+      "mnemonic": "POP B",
+      "bytes": 1,
+      "sha256": "92a7121e7b8a291ebef416c90e01007d6a09439ef7fa8a9ed7310abea46a04a6"
+    },
+    "C2": {
+      "status": "defined",
+      "mnemonic": "JNZ d16",
+      "bytes": 3,
+      "sha256": "a285720cf5c2a6e0f1443ce8fe876e338b7598c06b9a618a2a127fad03901e06"
+    },
+    "C3": {
+      "status": "defined",
+      "mnemonic": "JMP d16",
+      "bytes": 3,
+      "sha256": "b953729b8f52a1c53943d0e085839d9aa038b4e9b1462baf9a3401bd87fbc03d"
+    },
+    "C4": {
+      "status": "defined",
+      "mnemonic": "CNZ d16",
+      "bytes": 3,
+      "sha256": "3e9e5ac6214c52b68675312b33b1f343c431fae3bc96740b0c84346d9f097e9e"
+    },
+    "C5": {
+      "status": "defined",
+      "mnemonic": "PUSH B",
+      "bytes": 1,
+      "sha256": "2e11fd962f9f8c33833858e43e71f6e27a0184940b785a04eb86bb87e68dd017"
+    },
+    "C6": {
+      "status": "defined",
+      "mnemonic": "ADI d8",
+      "bytes": 2,
+      "sha256": "02730247844b028c0b6039e3bc68ed37b11a3b620118514ec166a524e7d5c79a"
+    },
+    "C7": {
+      "status": "defined",
+      "mnemonic": "RST 0",
+      "bytes": 1,
+      "sha256": "cda25fc55b4163b48b05dcfc6e1e370702add1b693695b7deaf258805c3253ba"
+    },
+    "C8": {
+      "status": "defined",
+      "mnemonic": "RZ",
+      "bytes": 1,
+      "sha256": "dd0236472adb13272fdc559ea1f96b8f5d183753f0d64189a1b54f978c1d41e8"
+    },
+    "C9": {
+      "status": "defined",
+      "mnemonic": "RET",
+      "bytes": 1,
+      "sha256": "7b2336992d4e521f23deac1e5ebfaf019a03d1e9996aa86d27bf3a42c7d43fb3"
+    },
+    "CA": {
+      "status": "defined",
+      "mnemonic": "JZ d16",
+      "bytes": 3,
+      "sha256": "84c8a3ceb4ffbddbcd4f76ed5ee627238c437c301296430432c3daaeb8e52767"
+    },
+    "CB": {
+      "status": "undefined",
+      "alias_of": "C3",
+      "mnemonic": "JMP d16",
+      "bytes": 3,
+      "sha256": "a411f5011dd17a3dbce5af112023afecf423448b5e1c541f2ab0be54bafc3f23"
+    },
+    "CC": {
+      "status": "defined",
+      "mnemonic": "CZ d16",
+      "bytes": 3,
+      "sha256": "fe2d10e65ddeb0817afb40a8ab2a080b79e3f626d76bd151319f5a766e25a619"
+    },
+    "CD": {
+      "status": "defined",
+      "mnemonic": "CALL d16",
+      "bytes": 3,
+      "sha256": "5e79cd40ac8b5537af67acbf75d74a04eaf2370519e528cf7d057769c9014cfd"
+    },
+    "CE": {
+      "status": "defined",
+      "mnemonic": "ACI d8",
+      "bytes": 2,
+      "sha256": "1afac44e78709a62faf42e2aeb9a29d56c046b81d2d4c79ffe1057daebeaf576"
+    },
+    "CF": {
+      "status": "defined",
+      "mnemonic": "RST 1",
+      "bytes": 1,
+      "sha256": "02eb6a2d8bf30413dd113e89493cc3aaf749ce45d671259fa2cd263b6b19ee10"
+    },
+    "D0": {
+      "status": "defined",
+      "mnemonic": "RNC",
+      "bytes": 1,
+      "sha256": "78a5decb1272a05a6238a6e7ff285e2d90b877861e2a9c6fdc9761f1d4b7327a"
+    },
+    "D1": {
+      "status": "defined",
+      "mnemonic": "POP D",
+      "bytes": 1,
+      "sha256": "0e27914b22f15234c50eaff8b00eaf33e8d1fc480a1b06db3658e2b09152d048"
+    },
+    "D2": {
+      "status": "defined",
+      "mnemonic": "JNC d16",
+      "bytes": 3,
+      "sha256": "82137dd0f44030efee6aa83c12c82d920219a34bc4da15ec5f212e213ddc29b2"
+    },
+    "D3": {
+      "status": "defined",
+      "mnemonic": "OUT d8",
+      "bytes": 2,
+      "sha256": "25ebea43b79536f5978b0f21d96100a62c7f4314cf94458365f740be214db42a"
+    },
+    "D4": {
+      "status": "defined",
+      "mnemonic": "CNC d16",
+      "bytes": 3,
+      "sha256": "24e5f8d8f339aef994435104f59cad4066eff50d5fcb0417f858bcadd57679af"
+    },
+    "D5": {
+      "status": "defined",
+      "mnemonic": "PUSH D",
+      "bytes": 1,
+      "sha256": "f4ec8da7daacb0b6ed2254142e40b28d612210756b6f542de0a9bf79da616eaa"
+    },
+    "D6": {
+      "status": "defined",
+      "mnemonic": "SUI d8",
+      "bytes": 2,
+      "sha256": "8d27f278643fee190d4039e63545307ca18c7fdeb28dde2d895819cb19943e81"
+    },
+    "D7": {
+      "status": "defined",
+      "mnemonic": "RST 2",
+      "bytes": 1,
+      "sha256": "8fe50ad05ac1f9109fd36bfa330854c53b034b3316480bae08aed4f1f1a5969f"
+    },
+    "D8": {
+      "status": "defined",
+      "mnemonic": "RC",
+      "bytes": 1,
+      "sha256": "2fe5da0f0b2f5a8db43462e15b4b20a234da51756067948a6ffdf773f222c2c9"
+    },
+    "D9": {
+      "status": "undefined",
+      "alias_of": "C9",
+      "mnemonic": "RET",
+      "bytes": 1,
+      "sha256": "c3473e54158bd16b4ad8783afa0d50c7563b519dce7338771a0a64c5becc23a4"
+    },
+    "DA": {
+      "status": "defined",
+      "mnemonic": "JC d16",
+      "bytes": 3,
+      "sha256": "1b97235094b940098fd492b1e33e8824a0b210ccdb489712d8278702a4461900"
+    },
+    "DB": {
+      "status": "defined",
+      "mnemonic": "IN d8",
+      "bytes": 2,
+      "sha256": "877bfbd0ad72378ecceec9a7b6a3b69d643fcbe23de7b514d433e31f2a9fe228"
+    },
+    "DC": {
+      "status": "defined",
+      "mnemonic": "CC d16",
+      "bytes": 3,
+      "sha256": "8f9ddb16ff73b6de2405ba604a8d66fe95b7b98b16547132949cf79171d9aafe"
+    },
+    "DD": {
+      "status": "undefined",
+      "alias_of": "CD",
+      "mnemonic": "CALL d16",
+      "bytes": 3,
+      "sha256": "856c3ef54ce6ffe778b0a7f907e1b11057ec5aa674fba90eb588f3f5c055b2b8"
+    },
+    "DE": {
+      "status": "defined",
+      "mnemonic": "SBI d8",
+      "bytes": 2,
+      "sha256": "c4cf5ca5b29062a0f44139ade2064bb77e6c97b6d6513095b439972f549599d8"
+    },
+    "DF": {
+      "status": "defined",
+      "mnemonic": "RST 3",
+      "bytes": 1,
+      "sha256": "d9dc9ec517c34945e619a3d2ff1f41084a41ca34c0dacd955735217ade50b0b0"
+    },
+    "E0": {
+      "status": "defined",
+      "mnemonic": "RPO",
+      "bytes": 1,
+      "sha256": "33c569d89d4ec3ec8df0bce8e52f8f80eb35b62b022e6a3b2469c7e5cba1e4b2"
+    },
+    "E1": {
+      "status": "defined",
+      "mnemonic": "POP H",
+      "bytes": 1,
+      "sha256": "bb509e7a94659b47d81e4e8e4cb14acc1d0b00bb9c9a0a4afa906148ed0aabd4"
+    },
+    "E2": {
+      "status": "defined",
+      "mnemonic": "JPO d16",
+      "bytes": 3,
+      "sha256": "a8630568f28d12e742e86bc1de99e4e970efa48d68e4c404ffb92bb4e22c5d4d"
+    },
+    "E3": {
+      "status": "defined",
+      "mnemonic": "XTHL",
+      "bytes": 1,
+      "sha256": "b1bf2a0cd9a2bca3aa467fbc13da521c20be70296f50b4c169d860952eff8076"
+    },
+    "E4": {
+      "status": "defined",
+      "mnemonic": "CPO d16",
+      "bytes": 3,
+      "sha256": "8923a0f5fc955137e58e8f3306bcb13b0b24c74eee80e4b5ccb5921a064c7ae0"
+    },
+    "E5": {
+      "status": "defined",
+      "mnemonic": "PUSH H",
+      "bytes": 1,
+      "sha256": "59a4085f905fbfe7d78024fb2ca63445d0c85529119ba43240a0f7c9f8bb6e85"
+    },
+    "E6": {
+      "status": "defined",
+      "mnemonic": "ANI d8",
+      "bytes": 2,
+      "sha256": "8bf809ce88fbb9c3617db0d717cd5355baa708f2389ff9711135f822e4faf1b3"
+    },
+    "E7": {
+      "status": "defined",
+      "mnemonic": "RST 4",
+      "bytes": 1,
+      "sha256": "c00ec813ff11b0d30ec4ad72f2815c4d09cf2b1d59ad23cc751cf44c46c994a2"
+    },
+    "E8": {
+      "status": "defined",
+      "mnemonic": "RPE",
+      "bytes": 1,
+      "sha256": "737d1371fdf2caf5b754216e807649a94f1f77c6ecb41851699d78a0ea3a8ced"
+    },
+    "E9": {
+      "status": "defined",
+      "mnemonic": "PCHL",
+      "bytes": 1,
+      "sha256": "43527e2cf1ce9562e64cc00e12de7b87fd6c4e2ed13805f0d1a6d80f622863dd"
+    },
+    "EA": {
+      "status": "defined",
+      "mnemonic": "JPE d16",
+      "bytes": 3,
+      "sha256": "34da472b0a1500ae5453e5c051ebb61475c15c6b2e24e50c3a9e84150c127dc8"
+    },
+    "EB": {
+      "status": "defined",
+      "mnemonic": "XCHG",
+      "bytes": 1,
+      "sha256": "b0563680082e32882c216a561e2233296a31e3fab5978c2c036b50904bd42dcd"
+    },
+    "EC": {
+      "status": "defined",
+      "mnemonic": "CPE d16",
+      "bytes": 3,
+      "sha256": "ff9b45e5e5f0358ade082962166155c0fe937ad8a8674a9465db7246055ee4ae"
+    },
+    "ED": {
+      "status": "undefined",
+      "alias_of": "CD",
+      "mnemonic": "CALL d16",
+      "bytes": 3,
+      "sha256": "cbbbdcab5d47d9bf55eab972f6acfc424df543754ee96051641627c9a4cae4fb"
+    },
+    "EE": {
+      "status": "defined",
+      "mnemonic": "XRI d8",
+      "bytes": 2,
+      "sha256": "a15072db6b48f55471aaf1459ebc4e8371b27cd37b716cafd3a782af3e15ef5e"
+    },
+    "EF": {
+      "status": "defined",
+      "mnemonic": "RST 5",
+      "bytes": 1,
+      "sha256": "65643d110e307cfa05955529ae83174a5ca3424de53f524624a77907bab042c8"
+    },
+    "F0": {
+      "status": "defined",
+      "mnemonic": "RP",
+      "bytes": 1,
+      "sha256": "faa0f0d2efb48324ae3b135fad66d41de0387c88d7da031cc91e59a74940c5b9"
+    },
+    "F1": {
+      "status": "defined",
+      "mnemonic": "POP PSW",
+      "bytes": 1,
+      "sha256": "31c74a26b5c1e94d1aa4506dcb443c5a170904beeae7e90cb5704d94f4b8ef03"
+    },
+    "F2": {
+      "status": "defined",
+      "mnemonic": "JP d16",
+      "bytes": 3,
+      "sha256": "55c6ac537f330f327349c1d221a5fee5a40a309e89e4d9fbff071904612a2e35"
+    },
+    "F3": {
+      "status": "defined",
+      "mnemonic": "DI",
+      "bytes": 1,
+      "sha256": "648aafd48bf49e62fd41654118a617b3dd324f15ad0fd2a4aab25d0ff81547e0"
+    },
+    "F4": {
+      "status": "defined",
+      "mnemonic": "CP d16",
+      "bytes": 3,
+      "sha256": "f14c974a3e4878a59596db30974977fa50cb0e42aa40adf7d88693c00d2eb83e"
+    },
+    "F5": {
+      "status": "defined",
+      "mnemonic": "PUSH PSW",
+      "bytes": 1,
+      "sha256": "5ad9fa0fd02cc0cf56cb0e6759f9d1edcb9d5e19f5549a36e2d0e70bc6a63429"
+    },
+    "F6": {
+      "status": "defined",
+      "mnemonic": "ORI d8",
+      "bytes": 2,
+      "sha256": "31a47cc8dcb2fe9a79b6a19cd257dcdc20b8b35e790b5039fdd9cdeda2c688fd"
+    },
+    "F7": {
+      "status": "defined",
+      "mnemonic": "RST 6",
+      "bytes": 1,
+      "sha256": "03c8ea05105aa534c1a836d1f0088c8f35fbee8f9b2de562785ecf478356cf43"
+    },
+    "F8": {
+      "status": "defined",
+      "mnemonic": "RM",
+      "bytes": 1,
+      "sha256": "3bc5295a022ca983acb62f2e263687a5ef28c724bb6f7589e88102c3a4acce3a"
+    },
+    "F9": {
+      "status": "defined",
+      "mnemonic": "SPHL",
+      "bytes": 1,
+      "sha256": "381ed38c98ba26cb1f6b79316704ab8f5756defbd82c0bc323f16f7aad254885"
+    },
+    "FA": {
+      "status": "defined",
+      "mnemonic": "JM d16",
+      "bytes": 3,
+      "sha256": "ec1f4a73b49d26a6356f43bbac0f2570365eb265391faee33dfdb7191e7800be"
+    },
+    "FB": {
+      "status": "defined",
+      "mnemonic": "EI",
+      "bytes": 1,
+      "sha256": "10f86538a5d58022499d085591cad2b2cd47a6767eedb1829a0f86bc098981d9"
+    },
+    "FC": {
+      "status": "defined",
+      "mnemonic": "CM d16",
+      "bytes": 3,
+      "sha256": "db57f2b020c29018ec0c1419e5031d0c4f3e604b9f970ccec911a9a174b9781f"
+    },
+    "FD": {
+      "status": "undefined",
+      "alias_of": "CD",
+      "mnemonic": "CALL d16",
+      "bytes": 3,
+      "sha256": "a507bc819174afe26aca146356f86a1d72850ec9399b76fa58cd0e1870a835f9"
+    },
+    "FE": {
+      "status": "defined",
+      "mnemonic": "CPI d8",
+      "bytes": 2,
+      "sha256": "6e98784bbc401e6c6be856a2d2d5647875504e3a2c0e76afd16504fc92361d52"
+    },
+    "FF": {
+      "status": "defined",
+      "mnemonic": "RST 7",
+      "bytes": 1,
+      "sha256": "bc7f6152e275479a13b40183dd8e147f6065b860b63a2c7df073a7d6eb66c0e0"
+    }
+  }
+}

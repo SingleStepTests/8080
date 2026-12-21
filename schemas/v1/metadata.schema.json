@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Intel 8080 single-step suite metadata, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema","test_schema","version","syntax_version","cpu","cpu_detail","generator",
+    "source","hardware_verified","subset","profile","tests_per_opcode","total_tests",
+    "final_state","cycle_fields","pin_masks","pin_sample","wz_model","register_sample","opcodes"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "profile": {"const": "full"},
+        "tests_per_opcode": {"type": "integer", "minimum": 1},
+        "total_tests": {"multipleOf": 256}
+      },
+      "required": ["seed", "randomization"]
+    },
+    {
+      "properties": {
+        "profile": {"const": "minimal"},
+        "seed": false,
+        "randomization": false,
+        "tests_per_opcode": {
+          "type": "object", "minProperties": 256, "maxProperties": 256,
+          "propertyNames": {"pattern": "^[0-9A-F]{2}$"},
+          "additionalProperties": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  ],
+  "properties": {
+    "$schema": {"const": "../../../schemas/v1/metadata.schema.json"},
+    "test_schema": {"const": "../../../schemas/v1/8080.schema.json"},
+    "version": {"type": "string", "pattern": "^1\\.[0-9]+(\\.[0-9]+)?$"},
+    "syntax_version": {"const": 5},
+    "cpu": {"const": "8080"},
+    "cpu_detail": {"type": "string", "minLength": 1},
+    "generator": {"type": "string", "minLength": 1},
+    "source": {"const": "software"},
+    "hardware_verified": {"const": false},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "profile": {"enum": ["full", "minimal"]},
+    "subset": {"const": "core"},
+    "tests_per_opcode": {"description": "Uniform count for full, or counts keyed by opcode for minimal."},
+    "total_tests": {"type": "integer", "minimum": 256},
+    "randomization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["register_beta","zero_chance","ones_chance","inject_chance",
+                   "memory_zero_chance","memory_ones_chance"],
+      "properties": {
+        "register_beta": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"type": "number", "exclusiveMinimum": 0}
+        },
+        "zero_chance": {"$ref": "#/$defs/probability"},
+        "ones_chance": {"$ref": "#/$defs/probability"},
+        "inject_chance": {"$ref": "#/$defs/probability"},
+        "memory_zero_chance": {"$ref": "#/$defs/probability"},
+        "memory_ones_chance": {"$ref": "#/$defs/probability"}
+      }
+    },
+    "final_state": {
+      "enum": [
+        {"regs": "full", "control": "full", "ram": "full"},
+        {"regs": "delta", "control": "delta", "ram": "delta"}
+      ]
+    },
+    "cycle_fields": {"const": ["machine_cycle","t_state","kind","address","data","pins","wz"]},
+    "wz_model": {"const": "vm80a r16_wz after phase 2, initialized by JMP to initial PC"},
+    "register_sample": {"const": "Next fetch T3, or first halt TW. PC is the next fetch address."},
+    "pin_masks": {"const": {"SYNC": 1, "DBIN": 2, "WR_N": 4, "WAIT": 8, "INTE": 16, "HLDA": 32}},
+    "pin_sample": {"const": "Raw output levels at the end of phase 2 of each T-state"},
+    "opcodes": {
+      "type": "object",
+      "minProperties": 256, "maxProperties": 256,
+      "propertyNames": {"pattern": "^[0-9A-F]{2}$"},
+      "patternProperties": {
+        "^(08|10|18|20|28|30|38)$": {
+          "$ref": "#/$defs/alias",
+          "properties": {"alias_of": {"const": "00"}, "mnemonic": {"const": "NOP"}, "bytes": {"const": 1}}
+        },
+        "^CB$": {
+          "$ref": "#/$defs/alias",
+          "properties": {"alias_of": {"const": "C3"}, "mnemonic": {"const": "JMP d16"}, "bytes": {"const": 3}}
+        },
+        "^D9$": {
+          "$ref": "#/$defs/alias",
+          "properties": {"alias_of": {"const": "C9"}, "mnemonic": {"const": "RET"}, "bytes": {"const": 1}}
+        },
+        "^(DD|ED|FD)$": {
+          "$ref": "#/$defs/alias",
+          "properties": {"alias_of": {"const": "CD"}, "mnemonic": {"const": "CALL d16"}, "bytes": {"const": 3}}
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/entry",
+        "properties": {"status": {"const": "defined"}, "alias_of": false}
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["status","mnemonic","bytes","sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["defined","undefined"]},
+        "alias_of": {"type": "string", "pattern": "^[0-9A-F]{2}$"},
+        "mnemonic": {"type": "string", "minLength": 1},
+        "bytes": {"type": "integer", "minimum": 1, "maximum": 3},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "alias": {
+      "$ref": "#/$defs/entry",
+      "required": ["alias_of"],
+      "properties": {"status": {"const": "undefined"}}
+    },
+    "probability": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}
