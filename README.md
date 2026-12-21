@@ -20,23 +20,23 @@ Both suites cover **all 256 Intel 8080 opcode bytes**, including the [12 undocum
 
 | Directory                             | Test files |         Tests |        Cycles |            JSON |          Gzip |
 | ------------------------------------- | ---------: | ------------: | ------------: | --------------: | ------------: |
-| [v1/full/core](./v1/full/core/)       |        256 |     1,280,000 |     8,505,000 |     1,053.22 MB |     189.95 MB |
+| [v1/full/core](./v1/full/core/)       |        256 |     1,280,000 |     8,505,000 |     1,053.22 MB |     189.96 MB |
 | [v1/minimal/core](./v1/minimal/core/) |        256 |        33,207 |       187,609 |        25.67 MB |       2.22 MB |
-| **Total**                             |    **512** | **1,313,207** | **8,692,609** | **1,078.89 MB** | **192.17 MB** |
+| **Total**                             |    **512** | **1,313,207** | **8,692,609** | **1,078.89 MB** | **192.18 MB** |
 
-The Cycles column counts only the T-states in `cycles`. File sizes include both `cycles` and `next_cycles` and use decimal MB.
+The Cycles column counts only the T-states in `cycles`, ignoring `next_cycles` (see [Test Format](#test-format)).
 
 ## About the Tests
 
-Each test stores complete initial and final snapshots of the registers, control state, and RAM used by the test. The last entry in both RAM arrays is a `NOP` (`00h`) at `final.regs.pc`, even when a branch takes execution elsewhere.
-
-The generator rejects any test that writes to its own opcode or operand bytes, even if the write preserves the original value. It also reserves the trailing `NOP` address exclusively for the next fetch.
-
-Each `core` directory has its own `metadata.json` and one gzip-compressed JSON file per tested opcode. To run only documented instructions in either suite, select catalog entries with `"status": "defined"`.
+Each test stores complete initial and final snapshots of the registers, control state, and RAM used by the test. The last entry in both RAM arrays is a `NOP` (`00h`) at `final.regs.pc`, even when a branch occurs.
 
 Every test assumes a flat, writable **64 KiB address space** (`0000h`–`FFFFh`) with 16-bit wraparound, plus 256 8-bit I/O ports (`00h`–`FFh`). No external wait states occur during execution (`READY` stays high), and `INT`, `HOLD`, and `RESET` stay low throughout.
 
 Each test executes a single instruction from start to retirement, or up to the first halt wait state for `HLT`.
+
+The generator rejects any test that writes to its own opcode or operand bytes, even if the write preserves the original value. It also reserves the trailing `NOP` address exclusively for the next fetch.
+
+Each `core` directory has its own `metadata.json` catalog and one gzip-compressed JSON file per tested opcode. To run only documented instructions in either suite, check an opcode's `"status"` catalog entry for `"defined"`.
 
 ### v1/full/core
 
@@ -74,7 +74,7 @@ For each test, the Verilog testbench resets the core, runs a short bootstrap seq
   - Written data bytes and total T-state counts.
   - The next-fetch address and retired architectural registers (`AF`, `BC`, `DE`, `HL`, `SP`, `PC`, and `INTE`).
 
-The `vm80a` comparisons include both `cycles` and `next_cycles`.
+The `vm80a` comparisons include both `cycles` and `next_cycles`. Separate probes assert `INT` during `EI` with interrupts disabled, enabled, or pending after a previous `EI`. In all three cases, the core fetches and executes the following `NOP` before acknowledging the interrupt.
 
   - **All 33,207 cases** in `v1/minimal/core` matched across **287,221 sampled T-states**.
   - **All 60,000 cases** for the 12 undefined opcodes in `v1/full/core` matched across **675,000 sampled T-states**.
@@ -228,7 +228,9 @@ From bit 7 down to bit 0, the 8080 flags byte is laid out as `S Z 0 AC 0 P 1 CY`
   - For `ANA` and `ANI`, `AC` is set to bit 3 of `A | operand`.
   - `POP PSW` normalizes the reserved bits (`bit 1 = 1`, `bits 3` and `5 = 0`).
 
-In `control`, `inte` means an interrupt can be accepted at the current instruction boundary. Executing `EI` while interrupts are disabled sets `ei_pending` instead of `inte`; the next instruction enables `inte` unless that instruction is `DI` (a second `EI` still allows the first `EI` to take effect). `DI` clears both `inte` and `ei_pending`.
+In `control`, `inte` means an interrupt can be accepted at the current instruction boundary. **Every `EI` starts a one-instruction delay**, even if interrupts were already enabled. Its final state is `inte = 0` and `ei_pending = 1`. The `INTE` pin is already high on the following fetch.
+
+The next instruction sets `inte = 1` and clears `ei_pending`, with two exceptions. `DI` clears both fields, and another `EI` restarts the delay. In `EI; EI; NOP`, the CPU can first accept an interrupt after the `NOP`.
 
 ### Cycle Trace Format
 
@@ -236,7 +238,7 @@ Even if you are not writing a pin-level emulator, checking the bus operations in
 
 Both `cycles` and `next_cycles` use `[machine_cycle, t_state, kind, address, data, pins, wz]`. The first number counts machine cycles starting at `1` for the opcode fetch. Each machine cycle starts at `T1`.
 
-The model samples the address bus, output data, pins, and `WZ` at the end of clock phase 2. A `null` address means the CPU released the address bus. A `null` data value means the CPU neither drove nor sampled a byte on that T-state.
+Each test samples the address bus, output data, pins, and `WZ` at the end of clock phase 2. A `null` address means the CPU released the address bus. A `null` data value means the CPU neither drove nor sampled a byte on that T-state.
 
 - When `SYNC` is high at `T1`, `data` holds the status byte shown below.
 - Reads show the sampled input byte in `T3`. Writes show the driven byte in `T2` and `T3`.
@@ -286,7 +288,7 @@ With `INTE` low, a typical three-state read produces pin values `[5, 6, 4]` for 
 | **DB, D3** (`IN`, `OUT`)                           | Duplicate the 8-bit port number onto both halves of the 16-bit address bus during the I/O machine cycle.                                                                                                   |
 | **E3** (`XTHL`)                                    | Takes 18 T-states: reads low then high, writes high then low, with a five-state final write cycle.                                                                                                         |
 | **F1** (`POP PSW`)                                 | Normalizes reserved flag bits: bit 1 is always `1` and bits 3 and 5 are always `0`.                                                                                                                        |
-| **FB, F3** (`EI`, `DI`)                            | `EI` from a disabled state sets `ei_pending` and delays `inte` until after the next instruction (unless that instruction is `DI`). The `INTE` pin updates on the following fetch.                          |
+| **FB, F3** (`EI`, `DI`)                            | Every `EI` starts or restarts the one-instruction delay. `DI` clears both `inte` and `ei_pending`. The `INTE` pin updates on the following fetch.                                                          |
 | **ALU ops**                                        | On a pipelined 8080, some internal register/flag updates finish during the next opcode fetch. `final` records the retired architectural result, while `cycles` stops before that next fetch begins.        |
 
 ## JSON Schemas and metadata.json
