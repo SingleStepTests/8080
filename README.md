@@ -121,8 +121,6 @@ The 8080 instruction decoding PLA appears to ignore some opcode bits. As a resul
 | `D9`                   | `RET` (`C9h`)  |     1 |       10 | Read the low byte at SP and the high byte at SP + 1 into PC, then advance SP by two.                                                                     |
 | `DD ED FD`             | `CALL` (`CDh`) |     3 |       17 | Push the return address (original PC + 3) high byte first at SP - 1 and low byte at SP - 2.<br>Decrease SP by two and jump to the little-endian operand. |
 
-PC and SP wrap at 16 bits. All alias tests use the original opcode byte on the fetch bus. The [60,000 cases in the full suite](./v1/full/core/) and [61 in the minimal suite](./v1/minimal/core/) all matched the vm80a RTL, including the following `NOP` fetch through T3. The table excludes those three extra T-states.
-
 ### Evidence and Support
 
   - The [vm80a implementation](https://github.com/1801BM1/vm80a/blob/323535a13340c0211dae44a4b81debec8e61ad05/org/rtl/vm80a.v#L673-L708) defines a standard PLA match decoder without gaps, similar to what Intel would later do with the 8086. The 8086 also has no true undefined instructions; all undefined opcodes are aliases.
@@ -357,12 +355,18 @@ The [full catalog](./v1/full/core/metadata.json) and [minimal catalog](./v1/mini
   - [Intel Component Data Catalog (1978, includes 8080A datasheets)](https://bitsavers.trailing-edge.com/components/intel/_dataBooks/1978_Intel_Component_Data_Catalog.pdf)
   - [vm80a (KR580VM80A Verilog RTL core)](https://github.com/1801BM1/vm80a)
   - [KR580VM80A Die Reverse Engineering (ZeptoBars)](https://zeptobars.com/en/read/KR580VM80A-intel-i8080-verilog-reverse-engineering)
-  - [amelliyaa/intel8080 Reference Emulator](https://github.com/amelliyaa/intel8080)
-  - [Classic CP/M 8080 CPU Diagnostics (`TST8080`, `CPUTEST`, `8080PRE`, `8080EXM`)](https://altairclone.com/downloads/cpu_tests/)
+  - [KR580VM80A Die Photography](https://zeptobars.com/en/read/kr580vm80a2)
+  - [50 Years Ago: Celebrating the Influential Intel 8080](https://www.intel.com/content/www/us/en/newsroom/news/50-years-ago-the-influential-intel-8080.html)
+
+## Reference Emulators
+
+  - [amelliyaa/intel8080](https://github.com/amelliyaa/intel8080/) - Passes with 100% accuracy, architecturally and cycle-accurately
+  - [superzazu/8080](https://github.com/superzazu/8080) - Passes with 100% accuracy, architecturally (See [Issue #9](https://github.com/superzazu/8080/issues/9))
 
 ## Related Test Suites
 
   - [Z80 Test Suite](https://github.com/SingleStepTests/z8)
+  - [Classic CP/M 8080 CPU Diagnostics (`TST8080`, `CPUTEST`, `8080PRE`, `8080EXM`)](https://altairclone.com/downloads/cpu_tests/)
 
 ## Other Intel Test Suites
 
@@ -373,3 +377,11 @@ The [full catalog](./v1/full/core/metadata.json) and [minimal catalog](./v1/mini
   - [Intel 80186](https://github.com/SingleStepTests/80186)
   - [Intel 80286](https://github.com/SingleStepTests/80286)
   - [Intel 80386](https://github.com/SingleStepTests/80386)
+
+## Special Thanks To
+ 
+  - Federico Faggin, Masatoshi Shima, and Stanley Mazor for designing the 8080
+  - [Vslav](1801ВМ1@gmail.com) for reverse-engineering the KR580VM80A
+  - [ArkoSammy12](https://github.com/ArkoSammy12/jemu/) for pepetually requesting 8080 SSTs (and beta-testing!)
+  - [/r/EmuDev](https://old.reddit.com/r/emudev) and the [r/EmuDev Discord](https://discord.gg/dkmJAes)
+  - Thomas Harte for starting the SingleStepTests project
