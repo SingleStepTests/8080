@@ -365,7 +365,7 @@ The [full catalog](./v1/full/core/metadata.json) and [minimal catalog](./v1/mini
 
 ## Related Test Suites
 
-  - [Z80 Test Suite](https://github.com/SingleStepTests/z8)
+  - [Z80 Test Suite](https://github.com/SingleStepTests/z80)
   - [Classic CP/M 8080 CPU Diagnostics (`TST8080`, `CPUTEST`, `8080PRE`, `8080EXM`)](https://altairclone.com/downloads/cpu_tests/)
 
 ## Other Intel Test Suites
